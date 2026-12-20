@@ -1,6 +1,6 @@
 # k-error-symbol
 
-K0074 · 符号化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0074 · 符号化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 指令地址符号化表，按半开区间 [base, base+size) 注册不重叠符号段，查询返回命中符号编号与函数内字节偏移。
 
@@ -11,7 +11,7 @@ K0074 · 符号化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_symbol;`：
 
 ```sh
-k add kense-labs/k-error-symbol --version "^0.1.0"
+k add kense-labs/k-error-symbol --version "^0.1.1"
 k lock
 k audit
 ```
