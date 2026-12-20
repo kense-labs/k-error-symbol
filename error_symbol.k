@@ -1,6 +1,6 @@
 namespace error_symbol;
 import std;
-import .internal.core;
+import .internal.error_symbol_core;
 
 struct ResolvedSym {
     sym_id: i64 = -1,
@@ -23,7 +23,7 @@ fn symbol_diagnostic(rc: i64) -> const u8[:] {
 fn register_symbol(tbl: SymTable&, base: u64, size: u64, sym_id: i64) -> i64 {
     if size == 0 || sym_id < 0 || tbl.count >= 32 { return 1; }
     for i in tbl.count {
-        if core::ranges_overlap(base, size, tbl.bases[i], tbl.sizes[i]) {
+        if error_symbol_core::ranges_overlap(base, size, tbl.bases[i], tbl.sizes[i]) {
             return 1;
         }
     }
