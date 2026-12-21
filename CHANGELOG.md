@@ -2,6 +2,11 @@
 
 All notable changes to `k-error-symbol` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- `clear_symbols`, `find_symbol_base`, `contains_address`, and `resolve_batch` for symbol table management and batch address resolution.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

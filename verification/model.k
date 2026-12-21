@@ -28,4 +28,10 @@ fn main() {
         law(k, want, rc == 0, ok);
         k += 1;
     }
+    let pcs: u64[3] = [105, 115, 122];
+    var batch = [error_symbol::ResolvedSym { .. }; 3];
+    let hits = error_symbol::resolve_batch(tbl, pcs[..], batch[..]);
+    let base_ok = error_symbol::find_symbol_base(tbl, 2) == 120 && error_symbol::contains_address(tbl, 105) && !error_symbol::contains_address(tbl, 115);
+    error_symbol::clear_symbols(tbl);
+    law(k, true, hits == 2, base_ok && batch[0].sym_id == 1 && batch[1].sym_id == -1 && batch[2].sym_id == 2 && tbl.count == 0);
 }

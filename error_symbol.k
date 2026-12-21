@@ -34,15 +34,53 @@ inline fn register_symbol(tbl: SymTable&, base: u64, size: u64, sym_id: i64) -> 
     return 0;
 }
 
-inline fn resolve_symbol(tbl: SymTable&, pc: u64, out: ResolvedSym&) -> i64 {
-    out = ResolvedSym { .. };
+inline fn clear_symbols(tbl: SymTable&) {
+    tbl.count = 0;
+}
+
+inline fn find_symbol_base(tbl: const SymTable&, sym_id: i64) -> u64 {
+    for i in tbl.count {
+        if tbl.ids[(i) & 31] == sym_id {
+            return tbl.bases[(i) & 31];
+        }
+    }
+    return 0;
+}
+
+inline fn contains_address(tbl: const SymTable&, pc: u64) -> bool {
     for i in tbl.count {
         let base = tbl.bases[(i) & 31];
-        let sz = tbl.sizes[(i) & 31];
-        if pc >= base && pc < base + sz {
-            out = ResolvedSym { sym_id: tbl.ids[(i) & 31], offset: pc - base };
-            return 0;
+        if pc >= base && pc - base < tbl.sizes[(i) & 31] {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline fn resolve_symbol(tbl: SymTable&, pc: u64, out: ResolvedSym&) -> i64 {
+    out.sym_id = -1;
+    out.offset = 0;
+    for i in tbl.count {
+        let base = tbl.bases[(i) & 31];
+        if pc >= base {
+            let off = pc - base;
+            if off < tbl.sizes[(i) & 31] {
+                out.sym_id = tbl.ids[(i) & 31];
+                out.offset = off;
+                return 0;
+            }
         }
     }
     return 2;
+}
+
+inline fn resolve_batch(tbl: SymTable&, pcs: const u64[:], out: ResolvedSym[:]) -> i64 {
+    let n = if pcs.len < out.len { pcs.len } else { out.len };
+    var hits: i64 = 0;
+    for i in n {
+        if resolve_symbol(tbl, pcs[i], out[i]) == 0 {
+            hits += 1;
+        }
+    }
+    return hits;
 }

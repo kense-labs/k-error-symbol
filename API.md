@@ -3,8 +3,13 @@
 建议导入名为 `error_symbol`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-resolve_symbol(input, options) -> Result
-symbol_diagnostic(error) -> Diagnostic
+register_symbol(tbl, base, size, sym_id) -> i64
+resolve_symbol(tbl, pc, out) -> i64
+resolve_batch(tbl, pcs, out) -> i64
+find_symbol_base(tbl, sym_id) -> u64
+contains_address(tbl, pc) -> bool
+clear_symbols(tbl)
+symbol_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
