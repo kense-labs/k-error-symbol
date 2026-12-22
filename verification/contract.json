@@ -2,7 +2,14 @@
   "scope": "指令地址符号化表，按半开区间 [base, base+size) 注册不重叠符号段，查询返回命中符号编号与函数内字节偏移。",
   "domain": "注册 [100,110) 与 [120,124) 两段符号后，枚举 pc=98..126，核对半开边界与函数内偏移精确性。",
   "mutant": [
-    "if pc >= base && pc < base + sz",
-    "if pc >= base && pc <= base + sz"
-  ]
+    "if off < tbl.sizes[(i) & 31]",
+    "if off <= tbl.sizes[(i) & 31]"
+  ],
+  "verifiedBounds": {
+    "full": 29,
+    "prefix": 28,
+    "previousFull": 28,
+    "previousSource": "3c60e897a4adac88e86e2f38b2bc63213fd41c2f",
+    "preservedRowsSha256": "48fcd3003290f3d635732b993d498b6677e7f95009d303400c92a316a6a88885"
+  }
 }
